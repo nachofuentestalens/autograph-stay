@@ -28,6 +28,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 #guest .gal .t{border:0;padding:0;margin:0;border-radius:0;min-height:0;background:#ddd;cursor:zoom-in;position:relative;overflow:hidden}
 #guest .gal .t:first-child{grid-row:1/3}#guest .gal img,#guest .gal video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}#guest .gal .t:hover img{transform:scale(1.03)}
 #guest .galw{position:relative}#guest .gal .t:nth-child(n+6){display:none}#guest .gcnt{display:none;position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:2px 10px;border-radius:12px;pointer-events:none}
+#guest .galw>.vid{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:8px;background:rgba(17,17,17,.82);color:#fff;border:0;border-radius:999px;min-height:40px;font-size:14px;font-weight:600;padding:6px 16px 6px 8px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}#guest .galw>.vid i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:#111;font-style:normal;font-size:12px;padding-left:2px}#guest .galw>.vid:hover{background:#111}
 #guest .galw>.all{position:absolute;right:14px;bottom:14px;background:#fff;color:var(--g-ink);border:1px solid var(--g-ink);border-radius:9px;min-height:38px;font-size:14px;padding:4px 12px}
 #guest .play{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}#guest .play i{width:54px;height:54px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;color:#fff;font-style:normal;font-size:22px}
 #guest .gal.n1{grid-template-columns:1fr;grid-template-rows:440px}#guest .gal.n1 .t:first-child{grid-row:auto}
@@ -126,7 +127,7 @@ const stayLink = () => gEst.from && gEst.to ? `${SHARE_URL}#stay-${gEst.from.rep
 const pubTitle = pub => pub.g.title || [pub.p.layout, pub.p.name].filter(Boolean).join(' at ') || 'the apartment';
 function stayText(pub, est) {
   if (!(est && est.n && gEst.from && gEst.to)) return '';
-  return `📅 ${fdate(parse(gEst.from))} → ${fdate(parse(gEst.to))} (${est.n} nights)\n👥 ${gEst.n} guest${gEst.n > 1 ? 's' : ''}` + (est.tot ? `\n💬 Estimate: ${aed(est.tot)}` : '');
+  return `Dates: ${fdate(parse(gEst.from))} to ${fdate(parse(gEst.to))} (${est.n} nights)\nGuests: ${gEst.n}` + (est.tot ? `\nEstimate: ${aed(est.tot)}` : '');
 }
 function waLink(pub, est) {
   const g = pub.g, st = stayText(pub, est);
@@ -158,7 +159,8 @@ function renderGuest() {
   document.title = title;
   const loc = [p.area, p.city].filter(Boolean).join(', ');
   const wa = waLink(pub);
-  const gal = M.length ? `<div class="galw"><div class="gal n${Math.min(M.length, 5)}">${M.map((m, i) => `<button type="button" class="t" data-lb="${i}" aria-label="Open photo ${i + 1} of ${M.length}">${mediaEl(m)}</button>`).join('')}</div>${M.length > 1 ? `<button type="button" class="all" data-lb="0">Show all ${M.length}</button><div class="gcnt" id="gCnt" aria-hidden="true">1 / ${M.length}</div>` : ''}</div>` : `<div class="ghero">${esc(p.name || 'Photos coming soon')}</div>`;
+  const vI = M.findIndex(m => m.t === 'video');
+  const gal = M.length ? `<div class="galw"><div class="gal n${Math.min(M.length, 5)}">${M.map((m, i) => `<button type="button" class="t" data-lb="${i}" aria-label="${m.t === 'video' ? 'Play video' : `Open photo ${i + 1} of ${M.length}`}">${mediaEl(m)}</button>`).join('')}</div>${vI >= 0 ? `<button type="button" class="vid" data-lb="${vI}"><i>▶</i> Watch video tour</button>` : ''}${M.length > 1 ? `<button type="button" class="all" data-lb="0">Show all ${M.length}</button><div class="gcnt" id="gCnt" aria-hidden="true">1 / ${M.length}</div>` : ''}</div>` : `<div class="ghero">${esc(p.name || 'Photos coming soon')}</div>`;
   const amen = String(p.amen || '').split(/[,\n]/).map(x => x.trim()).filter(Boolean);
   const today_ = iso(today()), maxD = pub.r ? iso(addDays(parse(pub.r.start), pub.r.d.length)) : '';
   el.innerHTML = bar + `<div class="gtop"><div class="gw"><b>${esc(p.name || title)}</b>${wa ? `<a class="wa" href="${esc(wa)}" target="_blank" rel="noopener">${WA_ICON}<span>WhatsApp us</span></a>` : ''}</div></div>

@@ -161,7 +161,7 @@ function renderGuest() {
   const wa = waLink(pub);
   const vI = M.findIndex(m => m.t === 'video');
   const gal = M.length ? `<div class="galw"><div class="gal n${Math.min(M.length, 5)}">${M.map((m, i) => `<button type="button" class="t" data-lb="${i}" aria-label="${m.t === 'video' ? 'Play video' : `Open photo ${i + 1} of ${M.length}`}">${mediaEl(m)}</button>`).join('')}</div>${vI >= 0 ? `<button type="button" class="vid" data-lb="${vI}"><i>▶</i> Watch video tour</button>` : ''}${M.length > 1 ? `<button type="button" class="all" data-lb="0">Show all ${M.length}</button><div class="gcnt" id="gCnt" aria-hidden="true">1 / ${M.length}</div>` : ''}</div>` : `<div class="ghero">${esc(p.name || 'Photos coming soon')}</div>`;
-  const amen = String(p.amen || '').split(/[,\n]/).map(x => x.trim()).filter(Boolean);
+  const hlTxt = g.highlights.join(' ').toLowerCase(), amen = String(p.amen || '').split(/[,\n]/).map(x => x.trim()).filter(x => x && !hlTxt.includes(x.toLowerCase())).map(x => x[0].toUpperCase() + x.slice(1));
   const today_ = iso(today()), maxD = pub.r ? iso(addDays(parse(pub.r.start), pub.r.d.length)) : '';
   el.innerHTML = bar + `<div class="gtop"><div class="gw"><b>${esc(p.name || title)}</b>${wa ? `<a class="wa" href="${esc(wa)}" target="_blank" rel="noopener">${WA_ICON}<span>WhatsApp us</span></a>` : ''}</div></div>
    <div class="gw">${gal}

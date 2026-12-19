@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apartment in Dubai</title>
+<meta name="description" content="A furnished apartment in Dubai you can book direct with the owner. Photos, details, house rules and an instant price estimate.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Book direct with the owner">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#fbf8f3}
+body{overflow-x:clip;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d4951c;outline-offset:2px}
+#load{min-height:100vh;display:grid;place-items:center;color:#6b6255;font:16px Figtree,system-ui,sans-serif}
+#guest{--g-bg:#fbf8f3;--g-ink:#231f19;--g-mute:#6b6255;--g-line:#e6ddcc;--g-card:#fff;--g-acc:#2b3f5c;--g-wa:#167c43;background:var(--g-bg);color:var(--g-ink);min-height:100vh;font:16px/1.6 Figtree,system-ui,sans-serif;color-scheme:light}
+#guest .gw{max-width:1120px;margin:0 auto;padding:0 20px}
+#guest .gtop{position:sticky;top:0;z-index:20;background:rgba(251,248,243,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--g-line)}
+#guest .gtop .gw{display:flex;align-items:center;gap:12px;min-height:60px}#guest .gtop b{flex:1;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#guest .gprev{background:#2b3f5c;color:#fff;font-size:14px}#guest .gprev .gw{display:flex;gap:10px;align-items:center;min-height:44px}#guest .gprev span{flex:1}
+#guest .gprev button{min-height:34px;font-size:14px;background:#fff;color:#2b3f5c;border:0}
+#guest .wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--g-wa);color:#fff;border:0;border-radius:10px;font-weight:700;text-decoration:none;min-height:44px;padding:8px 16px}
+#guest .wa:hover{filter:brightness(1.08)}#guest .wa svg{width:20px;height:20px;flex:none}
+#guest .gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:200px 200px;gap:8px;border-radius:16px;overflow:hidden;margin:20px 0 0;position:relative}
+#guest .gal .t{border:0;padding:0;margin:0;border-radius:0;min-height:0;background:#ddd;cursor:zoom-in;position:relative;overflow:hidden}
+#guest .gal .t:first-child{grid-row:1/3}#guest .gal img,#guest .gal video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}#guest .gal .t:hover img{transform:scale(1.03)}
+#guest .galw{position:relative}#guest .gal .t:nth-child(n+6){display:none}#guest .gcnt{display:none;position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:2px 10px;border-radius:12px;pointer-events:none}
+#guest .galw>.all{position:absolute;right:14px;bottom:14px;background:#fff;color:var(--g-ink);border:1px solid var(--g-ink);border-radius:9px;min-height:38px;font-size:14px;padding:4px 12px}
+#guest .play{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}#guest .play i{width:54px;height:54px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;color:#fff;font-style:normal;font-size:22px}
+#guest .gal.n1{grid-template-columns:1fr;grid-template-rows:440px}#guest .gal.n1 .t:first-child{grid-row:auto}
+#guest .gal.n2{grid-template-columns:2fr 1fr;grid-template-rows:400px}#guest .gal.n2 .t:first-child{grid-row:auto}
+#guest .gal.n3,#guest .gal.n4{grid-template-columns:2fr 1fr}#guest .gal.n4 .t:nth-child(4){display:none}
+#guest .ghero{margin:20px 0 0;border-radius:16px;background:linear-gradient(135deg,#e8dcc5,#cdb894);min-height:220px;display:grid;place-items:center;color:#5a4a33;font-weight:700}
+#guest .gmain{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:48px;align-items:start;padding:24px 0 60px}
+#guest h1{font-size:clamp(24px,3.4vw,32px);line-height:1.2;margin:0 0 6px;font-weight:800;white-space:normal;overflow:visible;text-overflow:clip;display:block;letter-spacing:-.01em}
+#guest .gsub{color:var(--g-mute);margin:0 0 14px}
+#guest .facts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;padding:0;list-style:none}#guest .facts li{background:var(--g-card);border:1px solid var(--g-line);border-radius:20px;padding:4px 12px;font-size:14px;font-weight:600}
+#guest section.gs{border-top:1px solid var(--g-line);padding:24px 0}#guest section.gs h2{font-size:21px;margin:0 0 12px;font-weight:800}
+#guest .gs p{margin:0 0 10px;white-space:pre-line}
+#guest .hl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 20px;list-style:none;padding:0;margin:0}#guest .hl li{display:flex;gap:10px;align-items:flex-start}#guest .hl li::before{content:'';flex:none;width:8px;height:8px;border-radius:50%;background:var(--g-acc);margin-top:9px}
+#guest .rules{list-style:none;padding:0;margin:0}#guest .rules li{padding:8px 0;border-bottom:1px solid var(--g-line)}#guest .rules li:last-child{border:0}
+#guest .times{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}#guest .times div{background:var(--g-card);border:1px solid var(--g-line);border-radius:12px;padding:10px 16px}#guest .times small{display:block;color:var(--g-mute);font-size:13px}#guest .times b{font-size:18px}
+#guest .book{position:sticky;top:80px;background:var(--g-card);border:1px solid var(--g-line);border-radius:16px;padding:22px;box-shadow:0 8px 28px rgba(60,40,10,.1)}
+#guest .book h2{font-size:20px;margin:0 0 4px;font-weight:800}#guest .book .bs{color:var(--g-mute);font-size:14px;margin:0 0 14px}
+#guest .book label{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px;color:var(--g-mute);width:auto}
+#guest .book input,#guest .book select{font:inherit;width:100%;min-height:46px;border:1.5px solid var(--g-line);border-radius:10px;padding:8px 10px;background:#fff;color:var(--g-ink)}
+#guest .book .r2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+#guest .est{background:var(--g-bg);border-radius:12px;padding:14px;margin:14px 0}#guest .est .big{font-size:26px;font-weight:800;line-height:1.1}#guest .est small{display:block;color:var(--g-mute);font-size:13px;margin-top:6px}
+#guest .est .ln{display:flex;justify-content:space-between;font-size:14px;margin-top:4px}
+#guest .book .wa{width:100%;min-height:50px;font-size:16px}
+#guest .fine{font-size:12.5px;color:var(--g-mute);margin:10px 0 0;text-align:center}
+#guest .gfoot{border-top:1px solid var(--g-line);padding:24px 0 100px;color:var(--g-mute);font-size:14px}
+#guest a{color:var(--g-acc)}#guest .wa{color:#fff}
+#guest .mbook{display:none}
+#guest .off{max-width:520px;margin:18vh auto;text-align:center;padding:0 20px}
+.lbx{position:fixed;inset:0;z-index:100;background:rgba(10,8,5,.94);display:flex;flex-direction:column;color:#fff;touch-action:pan-y}
+.lbx .lh{display:flex;align-items:center;gap:10px;padding:10px 14px}.lbx .lh span{flex:1;font-size:14px;opacity:.85}
+.lbx button{background:rgba(255,255,255,.12);color:#fff;border:0;min-height:44px;min-width:44px;border-radius:22px;font-size:20px;padding:0 12px}
+.lbx .lm{flex:1;display:grid;place-items:center;min-height:0;position:relative;padding:0 8px}.lbx .lm img,.lbx .lm video{max-width:100%;max-height:calc(100vh - 140px);object-fit:contain;border-radius:6px}
+.lbx .nv{position:absolute;top:50%;transform:translateY(-50%)}.lbx .nv.p{left:12px}.lbx .nv.n{right:12px}
+.lbx .cap{text-align:center;padding:10px 16px 18px;font-size:15px;min-height:44px}
+@media(max-width:860px){
+ #guest .gw{padding:0 16px}
+ #guest .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;grid-template-rows:none;border-radius:0;margin:0 -16px;gap:0;height:auto}
+ #guest .gal .t{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/3;height:auto}#guest .gal .t:first-child{grid-row:auto}#guest .gal.n4 .t:nth-child(4){display:block}
+ #guest .galw>.all{display:none}#guest .gal .t:nth-child(n+6){display:block}
+ #guest .gcnt{display:block}
+ #guest .gmain{grid-template-columns:minmax(0,1fr);gap:0;padding-top:18px}
+ #guest .book{position:static;box-shadow:none;margin:8px 0 0}
+ #guest .gtop .wa span{display:none}#guest .gtop .wa{padding:8px 12px}
+ #guest .mbook{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--g-line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));align-items:center;gap:12px;box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+ #guest .mbook div{flex:1;font-size:14px;line-height:1.3}#guest .mbook b{font-size:17px;display:block}#guest .mbook button{background:var(--g-acc);color:#fff;border:0;min-height:46px;border-radius:10px;padding:0 18px}
+ .lbx .nv{display:none}
+}
+#guest .gshare{width:100%;margin-top:8px;background:#fff;color:var(--g-ink);border:1.5px solid var(--g-line);border-radius:10px;min-height:44px;font-weight:700}
+#guest .gshare:hover{border-color:var(--g-ink)}
+</style>
+</head>
+<body>
+<div id="load">Loading…</div>
+<div id="guest" hidden></div>
+<script>
+{
+const $ = id => document.getElementById(id);
+
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const aed = n => 'AED ' + Math.round(n).toLocaleString('en-US');
+const r50 = n => Math.round(n / 50) * 50;
+const pad = n => String(n).padStart(2, '0');
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse = s => { if (!s) return null; const [y,m,d] = s.split('-').map(Number); return y ? new Date(y, m-1, d) : null; };
+const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const fdate = d => d ? d.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}) : '';
+const today = () => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); };
+const dayDiff = (a, b) => Math.round((b - a) / 86400000);
+
+
+const SHARE_URL = location.origin + location.pathname;
+const ceil50 = n => Math.ceil(n / 50) * 50;
+function pubEstimate(pub, fromS, toS) {
+  const a = parse(fromS), b = parse(toS); if (!a || !b) return {err: ''};
+  const n = dayDiff(a, b), g = pub.g, r = pub.r, i0 = dayDiff(parse(r.start), a);
+  if (n <= 0) return {err: 'Check-out must be after check-in.'};
+  if (dayDiff(today(), a) < 0) return {err: 'Check-in is in the past.'};
+  if (n < g.minNights) return {err: `The minimum stay is ${g.minNights} nights.`};
+  if (n > g.maxNights) return {n, long: true};
+  if (i0 < 0 || i0 + n > r.d.length) return {n, far: true};
+  let sum = 0; for (let k = 0; k < n; k++) sum += r.d[i0 + k];
+  let tot;
+  if (n >= 28) { tot = 0; for (let k = 0; k < n; k++) tot += r.m30[addDays(a, k).getMonth()] / 30; tot = Math.max(tot, sum * 0.5); }
+  else if (n >= 7) tot = sum * r.f7[a.getMonth()];
+  else tot = sum;
+  tot = ceil50(tot);
+  return {n, tot, night: Math.round(tot / n)};
+}
+
+/* ---------- mode: guest view for everyone outside the team ---------- */
+let PUB = null;
+let gMode = false, gPreview = null, gEst = {from: '', to: '', n: 2};
+const WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>';
+const stayLink = () => gEst.from && gEst.to ? `${SHARE_URL}#stay-${gEst.from.replace(/-/g, '')}-${gEst.to.replace(/-/g, '')}-${gEst.n}` : SHARE_URL;
+const pubTitle = pub => pub.g.title || [pub.p.layout, pub.p.name].filter(Boolean).join(' at ') || 'the apartment';
+function stayText(pub, est) {
+  if (!(est && est.n && gEst.from && gEst.to)) return '';
+  return `📅 ${fdate(parse(gEst.from))} → ${fdate(parse(gEst.to))} (${est.n} nights)\n👥 ${gEst.n} guest${gEst.n > 1 ? 's' : ''}` + (est.tot ? `\n💬 Estimate: ${aed(est.tot)}` : '');
+}
+function waLink(pub, est) {
+  const g = pub.g, st = stayText(pub, est);
+  const msg = st ? `Hi! I'd like to stay at ${pubTitle(pub)}.\n${st}\n${stayLink()}\nIs it available?` : `Hi! I'm interested in staying at ${pubTitle(pub)}. Is it available for my dates?`;
+  return g.wa ? `https://wa.me/${g.wa}?text=${encodeURIComponent(msg)}` : '';
+}
+async function shareStay() {
+  const pub = gPreview || PUB, est = gEst.from && gEst.to ? pubEstimate(pub, gEst.from, gEst.to) : null, st = stayText(pub, est);
+  const text = st ? `${pubTitle(pub)}\n${st}` : pubTitle(pub), url = stayLink(), msg = $('gShareMsg');
+  try { if (navigator.share) { await navigator.share({title: pubTitle(pub), text, url}); return; } } catch (e) { if (e?.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(text + '\n' + url); if (msg) msg.textContent = 'Copied. Paste it anywhere to share.'; } catch { if (msg) msg.textContent = url; }
+}
+const blobUrl = id => '/_blob/' + encodeURIComponent(id);
+const mSrc = m => m.src || blobUrl(m.id);
+function mediaEl(m, cls) { return m.t === 'video' ? `<video src="${mSrc(m)}" muted playsinline preload="metadata"${cls ? ` class="${cls}"` : ''}></video><span class="play"><i>▶</i></span>` : `<img src="${mSrc(m)}" alt="${esc(m.c || '')}" loading="lazy"${cls ? ` class="${cls}"` : ''}>`; }
+function factsOf(p) {
+  const f = [];
+  if (p.beds) f.push(`${p.beds} bedroom${p.beds > 1 ? 's' : ''}`); if (p.baths) f.push(`${p.baths} bathroom${p.baths > 1 ? 's' : ''}`);
+  const in_ = +p.suite || +p.size; if (in_) f.push(`${Math.round(in_).toLocaleString('en-US')} sq ft inside`);
+  if (+p.balc) f.push(`${Math.round(+p.balc).toLocaleString('en-US')} sq ft terrace`);
+  if (p.furn) f.push(p.furn); if (p.view) f.push(p.view + ' view');
+  return f;
+}
+function renderGuest() {
+  const pub = gPreview || PUB, el = $('guest'); el.hidden = false;
+  const bar = gPreview ? `<div class="gprev"><div class="gw"><span>Preview of the guest page${PUB && PUB.sig === pub.sig ? '' : ' with your latest changes, not yet live'}</span><button type="button" data-gback>Back to manager</button></div></div>` : '';
+  if (!pub || !pub.on) { el.innerHTML = bar + `<div class="off"><h1 style="font-size:24px">This page isn't available</h1></div>`; document.title = 'Not available'; return; }
+  const g = pub.g, p = pub.p, M = g.media || [], title = g.title || [p.layout, p.name].filter(Boolean).join(' at ') || 'Apartment in Dubai';
+  document.title = title;
+  const loc = [p.area, p.city].filter(Boolean).join(', ');
+  const wa = waLink(pub);
+  const gal = M.length ? `<div class="galw"><div class="gal n${Math.min(M.length, 5)}">${M.map((m, i) => `<button type="button" class="t" data-lb="${i}" aria-label="Open photo ${i + 1} of ${M.length}">${mediaEl(m)}</button>`).join('')}</div>${M.length > 1 ? `<button type="button" class="all" data-lb="0">Show all ${M.length}</button><div class="gcnt" id="gCnt" aria-hidden="true">1 / ${M.length}</div>` : ''}</div>` : `<div class="ghero">${esc(p.name || 'Photos coming soon')}</div>`;
+  const amen = String(p.amen || '').split(/[,\n]/).map(x => x.trim()).filter(Boolean);
+  const today_ = iso(today()), maxD = pub.r ? iso(addDays(parse(pub.r.start), pub.r.d.length)) : '';
+  el.innerHTML = bar + `<div class="gtop"><div class="gw"><b>${esc(p.name || title)}</b>${wa ? `<a class="wa" href="${esc(wa)}" target="_blank" rel="noopener">${WA_ICON}<span>WhatsApp us</span></a>` : ''}</div></div>
+   <div class="gw">${gal}
+    <div class="gmain"><div>
+     <h1>${esc(title)}</h1><p class="gsub">${esc(loc)}${g.tagline ? (loc ? ' · ' : '') + esc(g.tagline) : ''}</p>
+     <ul class="facts">${factsOf(p).map(f => `<li>${esc(f)}</li>`).join('')}${g.maxGuests ? `<li>Up to ${g.maxGuests} guests</li>` : ''}</ul>
+     ${g.desc ? `<section class="gs"><h2>About the place</h2>${g.desc.split(/\n\s*\n/).map(x => `<p>${esc(x.trim())}</p>`).join('')}</section>` : ''}
+     ${g.highlights.length || amen.length ? `<section class="gs"><h2>What you'll love</h2><ul class="hl">${g.highlights.concat(amen).map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>` : ''}
+     <section class="gs"><h2>House rules</h2><div class="times"><div><small>Check-in</small><b>From ${esc(g.cin || '15:00')}</b></div><div><small>Check-out</small><b>By ${esc(g.cout || '11:00')}</b></div></div>${g.rules.length ? `<ul class="rules">${g.rules.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</section>
+     ${g.location || g.mapUrl ? `<section class="gs"><h2>Location</h2>${g.location ? `<p>${esc(g.location)}</p>` : ''}${g.mapUrl ? `<p><a href="${esc(g.mapUrl)}" target="_blank" rel="noopener">Open in Google Maps</a></p>` : ''}</section>` : ''}
+    </div>
+    <aside class="book" id="gBook"><h2>Get a price</h2><p class="bs">Pick your dates for an estimate, then message us to confirm.</p>
+     <div class="r2"><div><label for="gIn">Check-in</label><input type="date" id="gIn" min="${today_}"${maxD ? ` max="${maxD}"` : ''} value="${esc(gEst.from)}"></div><div><label for="gOut">Check-out</label><input type="date" id="gOut" min="${today_}" value="${esc(gEst.to)}"></div></div>
+     <label for="gN">Guests</label><select id="gN">${Array.from({length: g.maxGuests}, (_, i) => `<option value="${i + 1}"${gEst.n === i + 1 ? ' selected' : ''}>${i + 1} guest${i ? 's' : ''}</option>`).join('')}</select>
+     <div id="gEst"></div>
+     ${g.wa ? `<a class="wa" id="gWa" href="${esc(wa)}" target="_blank" rel="noopener">${WA_ICON}Ask on WhatsApp</a>` : '<p class="fine">Contact details coming soon.</p>'}
+     <button type="button" class="gshare" data-gshare>Share these details</button><p class="fine" id="gShareMsg" role="status"></p>
+     <p class="fine">You won't be charged anything here. Your dates and the estimate go in the WhatsApp message, and we reply with availability and the final price.</p>
+    </aside></div>
+    <div class="gfoot">Booking direct means no platform fees for you or us. Prices shown are estimates and may change until we confirm.</div>
+   </div>
+   <div class="mbook"><div id="gMb">Add dates<br><span style="color:#6b6255">for a price estimate</span></div><button type="button" data-gbook>Get a price</button></div>`;
+  const galEl = el.querySelector('.gal'), cnt = $('gCnt');
+  if (galEl && cnt) galEl.addEventListener('scroll', () => { const i = Math.round(galEl.scrollLeft / galEl.clientWidth); cnt.textContent = `${i + 1} / ${M.length}`; }, {passive: true});
+  updEst();
+}
+function updEst() {
+  const pub = gPreview || PUB; if (!pub || !pub.on) return;
+  const box = $('gEst'); if (!box) return;
+  const e = gEst.from && gEst.to ? pubEstimate(pub, gEst.from, gEst.to) : {err: ''};
+  let html = '', mb = 'Add dates<br><span style="color:#6b6255">for a price estimate</span>';
+  if (e.err) html = `<div class="est"><small style="margin:0;color:#b3402a">${esc(e.err)}</small></div>`;
+  else if (e.long || e.far) html = `<div class="est"><b>${e.n} nights</b><small>${e.long ? 'For longer stays we offer a monthly or yearly rate.' : 'These dates are a bit far out.'} Message us and we'll send you a price.</small></div>`;
+  else if (e.tot) { html = `<div class="est"><div class="big">${aed(e.tot)}</div><div class="ln"><span>${e.n} nights · about ${aed(e.night)} a night</span></div><small>Estimate for ${gEst.n} guest${gEst.n > 1 ? 's' : ''}. Includes cleaning, bills and tourism fees.</small></div>`; mb = `<b>${aed(e.tot)}</b><span style="color:#6b6255">${e.n} nights · estimate</span>`; }
+  box.innerHTML = html; if ($('gMb')) $('gMb').innerHTML = mb;
+  const a = $('gWa'); if (a) a.href = waLink(pub, e);
+  const out = $('gOut'); if (out && gEst.from) { const mn = iso(addDays(parse(gEst.from), pub.g.minNights)); out.min = mn; }
+}
+let lbI = 0;
+function lightbox(i) {
+  const M = (gPreview || PUB).g.media; if (!M.length) return; lbI = (i + M.length) % M.length;
+  let b = document.querySelector('.lbx'); if (!b) { b = document.createElement('div'); b.className = 'lbx'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-modal', 'true'); b.setAttribute('aria-label', 'Photos'); document.body.appendChild(b); }
+  const m = M[lbI];
+  b.innerHTML = `<div class="lh"><span>${lbI + 1} / ${M.length}</span><button type="button" data-lbx aria-label="Close">✕</button></div><div class="lm">${m.t === 'video' ? `<video src="${mSrc(m)}" controls autoplay playsinline></video>` : `<img src="${mSrc(m)}" alt="${esc(m.c || '')}">`}${M.length > 1 ? `<button type="button" class="nv p" data-lbp aria-label="Previous">‹</button><button type="button" class="nv n" data-lbn aria-label="Next">›</button>` : ''}</div><div class="cap">${esc(m.c || '')}</div>`;
+  b.querySelector('[data-lbx]').focus();
+}
+const lbClose = () => document.querySelector('.lbx')?.remove();
+document.addEventListener('click', ev => {
+  if (!gMode) return; const t = ev.target.closest('button,a'); if (!t) return;
+  if (t.dataset.lb != null) return lightbox(+t.dataset.lb);
+  if ('lbx' in t.dataset) return lbClose(); if ('lbp' in t.dataset) return lightbox(lbI - 1); if ('lbn' in t.dataset) return lightbox(lbI + 1);
+  if ('gbook' in t.dataset) { $('gBook').scrollIntoView({behavior: 'smooth', block: 'start'}); setTimeout(() => $('gIn')?.focus(), 400); return; }
+  if ('gback' in t.dataset) return leaveGuest();
+  if ('gshare' in t.dataset) return shareStay();
+});
+document.addEventListener('keydown', ev => { if (!document.querySelector('.lbx')) return; if (ev.key === 'Escape') lbClose(); else if (ev.key === 'ArrowLeft') lightbox(lbI - 1); else if (ev.key === 'ArrowRight') lightbox(lbI + 1); });
+let lbX = null;
+document.addEventListener('pointerdown', ev => { if (ev.target.closest('.lbx .lm')) lbX = ev.clientX; });
+document.addEventListener('pointerup', ev => { if (lbX == null) return; const dx = ev.clientX - lbX; lbX = null; if (Math.abs(dx) > 50) lightbox(lbI + (dx < 0 ? 1 : -1)); });
+$('guest').addEventListener('change', ev => {
+  const id = ev.target.id;
+  if (id === 'gIn') { gEst.from = ev.target.value; if (gEst.from && (!gEst.to || gEst.to <= gEst.from)) { gEst.to = iso(addDays(parse(gEst.from), Math.max(3, (gPreview || PUB).g.minNights))); $('gOut').value = gEst.to; } }
+  if (id === 'gOut') gEst.to = ev.target.value;
+  if (id === 'gN') gEst.n = +ev.target.value;
+  updEst();
+});
+function stayFromHash() { const d8 = x => `${x.slice(0, 4)}-${x.slice(4, 6)}-${x.slice(6, 8)}`; let m = location.hash.match(/^#stay-(\d{8})-(\d{8})(?:-(\d{1,2}))?$/); if (m) return {from: d8(m[1]), to: d8(m[2]), n: Math.max(1, +m[3] || 2)}; m = location.hash.match(/^#stay=(\d{4}-\d\d-\d\d),(\d{4}-\d\d-\d\d)(?:,(\d{1,2}))?/); return m ? {from: m[1], to: m[2], n: Math.max(1, +m[3] || 2)} : null; }
+function leaveGuest() {}
+function stayFromHash() { const d8 = x => `${x.slice(0, 4)}-${x.slice(4, 6)}-${x.slice(6, 8)}`; const m = location.hash.match(/^#stay-(\d{8})-(\d{8})(?:-(\d{1,2}))?$/); return m ? {from: d8(m[1]), to: d8(m[2]), n: Math.max(1, +m[3] || 2)} : null; }
+fetch('data.json', {cache: 'no-cache'}).then(r => r.json()).then(pub => {
+  PUB = pub; gMode = true; const h = stayFromHash(); if (h) gEst = h;
+  $('load').remove(); renderGuest();
+}).catch(() => { $('load').textContent = 'This page is not available right now.'; });
+}
+</script>
+</body>
+</html>
